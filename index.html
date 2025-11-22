@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folder Organizer Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class='bx bx-folder-open'></i>
+                    <span>Organizer Pro</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li class="nav-item active" data-page="organize">
+                    <i class='bx bx-folder-plus'></i>
+                    <span>Organize Files</span>
+                </li>
+                <li class="nav-item" data-page="scan">
+                    <i class='bx bx-search-alt'></i>
+                    <span>Folder Scan</span>
+                </li>
+                <li class="nav-item" data-page="history">
+                    <i class='bx bx-history'></i>
+                    <span>History</span>
+                </li>
+                <li class="nav-item" data-page="help">
+                    <i class='bx bx-help-circle'></i>
+                    <span>Help & Guide</span>
+                </li>
+                <li class="nav-item" data-page="about">
+                    <i class='bx bx-info-circle'></i>
+                    <span>About</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class='bx bx-user'></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="username">Mohamed Ghoul</span>
+                        <span class="user-role">Developer</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Organize Page -->
+            <div id="organize-page" class="page active">
+                <header class="content-header">
+                    <div class="header-title">
+                        <h1>Folder Organizer Pro</h1>
+                        <p>Automatically organize your files with intelligent categorization</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-icon" title="Settings">
+                            <i class='bx bx-cog'></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class='bx bx-folder'></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalFolders">9</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class='bx bx-file'></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalFiles">0</span>
+                            <span class="stat-label">Files Organized</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class='bx bx-time'></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="lastOrganized">--</span>
+                            <span class="stat-label">Last Organized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Organization Card -->
+                <div class="main-card">
+                    <div class="card-header">
+                        <h2><i class='bx bx-folder-plus'></i> Quick Organize</h2>
+                        <p>Select a folder and let us organize your files automatically</p>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Folder Selection -->
+                        <div class="input-group">
+                            <label>Select Folder to Organize</label>
+                            <div class="folder-input-container">
+                                <input type="text" id="folderPath" readonly placeholder="No folder selected...">
+                                <button id="browseBtn" class="btn btn-secondary">
+                                    <i class='bx bx-folder-open'></i> Browse
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <!-- Quick action buttons will be populated dynamically -->
+                        </div>
+
+                        <!-- Organize Button -->
+                        <button id="organizeBtn" class="btn btn-primary btn-large">
+                            <i class='bx bx-folder-plus'></i>
+                            <span>Start Organizing</span>
+                            <div class="btn-loading" id="btnLoading">
+                                <div class="loading-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Progress Section -->
+                        <div class="progress-section" id="progressSection">
+                            <div class="progress-header">
+                                <span>Organization Progress</span>
+                                <span class="progress-percent" id="progressPercent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span id="filesProcessed">0 files processed</span>
+                                <span id="currentAction">Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories Preview -->
+                <div class="categories-section">
+                    <h3>File Categories</h3>
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Categories will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scan Page -->
+            <div id="scan-page" class="page">
+                <header class="content-header">
+                    <div class="header-title">
+                        <h1>Folder Scanner</h1>
+                        <p>Analyze your folder structure and get detailed insights</p>
+                    </div>
+                </header>
+
+                <div class="main-card">
+                    <div class="card-header">
+                        <h2><i class='bx bx-search-alt'></i> Scan Folder</h2>
+                        <p>Get detailed analysis of files and folders in any directory</p>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label>Select Folder to Scan</label>
+                            <div class="folder-input-container">
+                                <input type="text" id="scanFolderPath" readonly placeholder="No folder selected...">
+                                <button id="scanBrowseBtn" class="btn btn-secondary">
+                                    <i class='bx bx-folder-open'></i> Browse
+                                </button>
+                            </div>
+                        </div>
+
+                        <button id="scanBtn" class="btn btn-primary btn-large">
+                            <i class='bx bx-search-alt'></i>
+                            <span>Start Scanning</span>
+                        </button>
+
+                        <!-- Scan Progress -->
+                        <div class="scan-progress" id="scanProgress" style="display: none;">
+                            <div class="progress-header">
+                                <span>Scanning Files...</span>
+                                <span class="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="scanProgressBar"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span id="scanCurrentFile">Starting scan...</span>
+                            </div>
+                        </div>
+
+                        <!-- Scan Results -->
+                        <div class="scan-results" id="scanResults">
+                            <div class="scan-summary">
+                                <div class="summary-card">
+                                    <i class='bx bx-file'></i>
+                                    <div class="summary-info">
+                                        <span class="summary-value" id="totalFilesCount">0</span>
+                                        <span class="summary-label">Total Files</span>
+                                    </div>
+                                </div>
+                                <div class="summary-card">
+                                    <i class='bx bx-folder'></i>
+                                    <div class="summary-info">
+                                        <span class="summary-value" id="totalFoldersCount">0</span>
+                                        <span class="summary-label">Total Folders</span>
+                                    </div>
+                                </div>
+                                <div class="summary-card">
+                                    <i class='bx bx-hdd'></i>
+                                    <div class="summary-info">
+                                        <span class="summary-value" id="totalSize">0 MB</span>
+                                        <span class="summary-label">Total Size</span>
+                                    </div>
+                                </div>
+                                <div class="summary-card">
+                                    <i class='bx bx-category'></i>
+                                    <div class="summary-info">
+                                        <span class="summary-value" id="fileTypesCount">0</span>
+                                        <span class="summary-label">File Types</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Enhanced Scan Details -->
+                            <div class="scan-details-grid">
+                                <div class="detail-card">
+                                    <i class='bx bx-file'></i>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Largest File</span>
+                                        <span class="detail-value" id="largestFile">--</span>
+                                    </div>
+                                </div>
+                                <div class="detail-card">
+                                    <i class='bx bx-calendar'></i>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Oldest File</span>
+                                        <span class="detail-value" id="oldestFile">--</span>
+                                    </div>
+                                </div>
+                                <div class="detail-card">
+                                    <i class='bx bx-time'></i>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Newest File</span>
+                                        <span class="detail-value" id="newestFile">--</span>
+                                    </div>
+                                </div>
+                                <div class="detail-card">
+                                    <i class='bx bx-stopwatch'></i>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Scan Duration</span>
+                                        <span class="detail-value" id="scanDuration">--</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="scan-details">
+                                <h3>Files by Category</h3>
+                                <div class="category-breakdown" id="categoryBreakdown">
+                                    <!-- Category breakdown will be populated here -->
+                                </div>
+                            </div>
+
+                            <!-- File Type Breakdown -->
+                            <div class="file-type-section">
+                                <h3>Top File Types</h3>
+                                <div class="file-type-list" id="fileTypeBreakdown">
+                                    <!-- File types will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Page -->
+            <div id="history-page" class="page">
+                <header class="content-header">
+                    <div class="header-title">
+                        <h1>Organization History</h1>
+                        <p>Track your previous file organization activities</p>
+                    </div>
+                </header>
+
+                <div class="main-card">
+                    <div class="card-header">
+                        <h2><i class='bx bx-history'></i> Recent Activities</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="empty-state">
+                            <i class='bx bx-time'></i>
+                            <h3>No History Yet</h3>
+                            <p>Your organization history will appear here after you start organizing files.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Page -->
+            <div id="help-page" class="page">
+                <header class="content-header">
+                    <div class="header-title">
+                        <h1>Help & Guide</h1>
+                        <p>Learn how to use Folder Organizer Pro effectively</p>
+                    </div>
+                </header>
+
+                <div class="help-content">
+                    <div class="help-grid">
+                        <div class="help-card">
+                            <div class="help-icon">
+                                <i class='bx bx-folder-plus'></i>
+                            </div>
+                            <h3>Getting Started</h3>
+                            <p>Select a folder and click "Start Organizing" to automatically categorize your files.</p>
+                        </div>
+
+                        <div class="help-card">
+                            <div class="help-icon">
+                                <i class='bx bx-search-alt'></i>
+                            </div>
+                            <h3>Folder Scanning</h3>
+                            <p>Use the Scan feature to analyze folder contents before organizing.</p>
+                        </div>
+
+                        <div class="help-card">
+                            <div class="help-icon">
+                                <i class='bx bx-category'></i>
+                            </div>
+                            <h3>File Categories</h3>
+                            <p>Files are organized into 9 main categories based on their types.</p>
+                        </div>
+
+                        <div class="help-card">
+                            <div class="help-icon">
+                                <i class='bx bx-shield'></i>
+                            </div>
+                            <h3>Safety First</h3>
+                            <p>Your original files are never deleted. They're only moved to organized folders.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-section">
+                        <h2>Frequently Asked Questions</h2>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span>What file types are supported?</span>
+                                    <i class='bx bx-chevron-down'></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>We support all common file types including images, documents, videos, audio, archives, and executables. See the Categories section for details.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span>Is my data safe?</span>
+                                    <i class='bx bx-chevron-down'></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Yes! The app only moves files between folders in your selected directory. No files are deleted or sent to external servers.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span>Can I customize categories?</span>
+                                    <i class='bx bx-chevron-down'></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Currently, categories are predefined. Future updates will include custom category support.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Page -->
+            <div id="about-page" class="page">
+                <header class="content-header">
+                    <div class="header-title">
+                        <h1>About</h1>
+                        <p>Learn more about the developer and the application</p>
+                    </div>
+                </header>
+
+                <div class="about-content">
+                    <div class="developer-card">
+                        <div class="developer-avatar">
+                            <i class='bx bx-user'></i>
+                        </div>
+                        <div class="developer-info">
+                            <h2>Mohamed Ghoul</h2>
+                            <p class="developer-title">Full Stack JS Developer </p>
+                            <p class="developer-bio">Passionate about creating beautiful, functional applications that solve real-world problems. Specializing in modern web technologies, mobile and desktop applications.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-grid">
+                        <a href="https://mohavvvvd.netlify.app/" class="contact-card" target="_blank">
+                            <div class="contact-icon">
+                                <i class='bx bx-globe'></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>Website</h3>
+                                <p>mohavvvvd</p>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/Mohavvvvd" class="contact-card" target="_blank">
+                            <div class="contact-icon">
+                                <i class='bx bxl-github'></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>GitHub</h3>
+                                <p>@Mohavvvvd</p>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/mohavvvvd" class="contact-card" target="_blank">
+                            <div class="contact-icon">
+                                <i class='bx bxl-instagram'></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>Instagram</h3>
+                                <p>@mohavvvvd</p>
+                            </div>
+                        </a>
+
+                        <a href="mailto:mohavvvvd.2021@gmail.com" class="contact-card">
+                            <div class="contact-icon">
+                                <i class='bx bx-envelope'></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>Email</h3>
+                                <p>mohavvvvd.2021@gmail.com</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="app-info">
+                        <h2>About Folder Organizer Pro</h2>
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <h3>Version</h3>
+                                <p>1.1.0</p>
+                            </div>
+                            <div class="info-card">
+                                <h3>License</h3>
+                                <p>MIT License</p>
+                            </div>
+                            <div class="info-card">
+                                <h3>Built With</h3>
+                                <p>Electron, HTML5, CSS3, JavaScript</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h2>Privacy Policy</h2>
+                        <div class="privacy-content">
+                            <p>Folder Organizer Pro respects your privacy:</p>
+                            <ul>
+                                <li>✅ No data collection or tracking</li>
+                                <li>✅ All processing happens locally on your device</li>
+                                <li>✅ No internet connection required</li>
+                                <li>✅ Your files never leave your computer</li>
+                                <li>✅ Open source and transparent</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+<div id="settingsModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class='bx bx-cog'></i> Settings</h2>
+            <button class="modal-close" id="settingsClose">
+                <i class='bx bx-x'></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <!-- Organization Settings -->
+            <div class="settings-section">
+                <h3>Organization</h3>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Auto-create category folders</span>
+                        <input type="checkbox" id="autoCreateFolders" class="setting-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Skip existing folders</span>
+                        <input type="checkbox" id="skipExistingFolders" class="setting-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Confirm before organizing</span>
+                        <input type="checkbox" id="confirmOrganize" class="setting-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- File Handling -->
+            <div class="settings-section">
+                <h3>File Handling</h3>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Overwrite existing files</span>
+                        <input type="checkbox" id="overwriteFiles" class="setting-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <small class="setting-description">When enabled, files with same names will be overwritten</small>
+                </div>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Create backup before organizing</span>
+                        <input type="checkbox" id="createBackup" class="setting-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="settings-section">
+                <h3>Notifications</h3>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Show completion notifications</span>
+                        <input type="checkbox" id="showNotifications" class="setting-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Sound effects</span>
+                        <input type="checkbox" id="soundEffects" class="setting-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Advanced -->
+            <div class="settings-section">
+                <h3>Advanced</h3>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Debug mode</span>
+                        <input type="checkbox" id="debugMode" class="setting-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <small class="setting-description">Show detailed logs and errors</small>
+                </div>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Auto-save scan results</span>
+                        <input type="checkbox" id="autoSaveScans" class="setting-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="settingsReset">Reset to Defaults</button>
+            <button class="btn btn-primary" id="settingsSave">Save Settings</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
